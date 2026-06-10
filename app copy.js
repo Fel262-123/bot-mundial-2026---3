@@ -1,0 +1,1 @@
+pip install fastapi uvicorn asyncpg google-cloud-pubsub aiohttp python-telegram-bot

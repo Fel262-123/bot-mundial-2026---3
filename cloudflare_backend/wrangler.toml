@@ -1,0 +1,18 @@
+name = "worldcup-bot"
+main = "src/index.js"
+compatibility_date = "2023-12-01"
+
+# Ejecutar el Cron Trigger cada 1 minuto
+[triggers]
+crons = ["* * * * *"]
+
+# Vinculación con la Base de Datos D1
+[[d1_databases]]
+binding = "DB"
+database_name = "worldcup-live-db"
+database_id = "reemplazar-con-tu-d1-id" # Lo obtendrás al crear la BD en Cloudflare
+
+# Variables de entorno requeridas
+[vars]
+TELEGRAM_TOKEN = "tu_token_aqui"
+ODDS_API_KEY = "tu_odds_api_key_aqui"

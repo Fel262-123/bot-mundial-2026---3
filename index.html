@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WC 2026 Predictions Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                        <path d="M11 7H13V13H11V7Z" fill="currentColor"/>
+                        <path d="M11 15H13V17H11V15Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h1>Pronósticos <span>Mundial 2026</span></h1>
+            </div>
+            <p class="subtitle">Análisis de cuotas y probabilidades implícitas en tiempo real (Mock)</p>
+        </header>
+
+        <main class="dashboard">
+            <div class="api-config glass">
+                <div class="api-config-content">
+                    <p>Conectado al motor predictivo: <strong>Modelo Híbrido (Serverless / Cloudflare)</strong>.</p>
+                    <div class="api-input-group">
+                        <input type="text" id="backend-url-input" value="https://worldcup-bot.TUNOMBRE.workers.dev/api/predictions" placeholder="URL de tu Cloudflare Worker..." />
+                        <button id="fetch-data-btn">Sincronizar Predicciones</button>
+                    </div>
+                    <p id="api-status" class="status-msg">Esperando sincronización...</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="filter-group">
+                    <label for="bookmaker-select">Plataforma:</label>
+                    <select id="bookmaker-select">
+                        <option value="Average">Promedio General</option>
+                        <option value="Bet365">Bet365</option>
+                        <option value="Bwin">Bwin</option>
+                        <option value="Pinnacle">Pinnacle</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="matches-grid" class="matches-grid">
+                <!-- Matches will be injected here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Template for a match card -->
+    <template id="match-card-template">
+        <article class="match-card glass">
+            <div class="match-header">
+                <span class="match-group">Grupo A</span>
+                <span class="match-time">Hoy, 16:00</span>
+            </div>
+            
+            <div class="teams">
+                <div class="team home-team">
+                    <img src="" alt="" class="flag">
+                    <span class="team-name">Team A</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="team away-team">
+                    <img src="" alt="" class="flag">
+                    <span class="team-name">Team B</span>
+                </div>
+            </div>
+
+            <div class="odds-section">
+                <div class="odds-header">
+                    <span>Cuotas (<span class="current-bookmaker">Promedio</span>)</span>
+                </div>
+                <div class="odds-pills">
+                    <div class="odd-pill">
+                        <span class="odd-label">1</span>
+                        <span class="odd-value home-odd">-</span>
+                    </div>
+                    <div class="odd-pill">
+                        <span class="odd-label">X</span>
+                        <span class="odd-value draw-odd">-</span>
+                    </div>
+                    <div class="odd-pill">
+                        <span class="odd-label">2</span>
+                        <span class="odd-value away-odd">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prediction-section">
+                <div class="prediction-header">
+                    <span>Probabilidad Implícita</span>
+                </div>
+                <div class="probability-bar-container">
+                    <div class="prob-segment home-prob-segment" style="width: 33.3%;"></div>
+                    <div class="prob-segment draw-prob-segment" style="width: 33.3%;"></div>
+                    <div class="prob-segment away-prob-segment" style="width: 33.3%;"></div>
+                </div>
+                <div class="probability-labels">
+                    <span class="prob-label home-prob-label">33%</span>
+                    <span class="prob-label draw-prob-label">33%</span>
+                    <span class="prob-label away-prob-label">33%</span>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>

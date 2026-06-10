@@ -1,0 +1,14 @@
+{
+  "name": "worldcup-bot",
+  "version": "1.0.0",
+  "description": "Bot Híbrido de Fútbol en Cloudflare Workers",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
