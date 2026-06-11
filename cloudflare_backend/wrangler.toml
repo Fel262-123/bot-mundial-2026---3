@@ -14,5 +14,5 @@ database_id = "reemplazar-con-tu-d1-id" # Lo obtendrás al crear la BD en Cloudf
 
 # Variables de entorno requeridas
 [vars]
-TELEGRAM_TOKEN = "tu_token_aqui"
-ODDS_API_KEY = "tu_odds_api_key_aqui"
+TELEGRAM_TOKEN = "8857622287:AAHdHi2N40dp-kGdBXqK17zf77mFHw5Ak5Y"
+ODDS_API_KEY = "5a54067065e666aaefcab9143f38f18b"
